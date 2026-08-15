@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TweakNovaTech — Key Server</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --bg: #07070d;
+      --bg2: #0f0f1a;
+      --bg3: #141420;
+      --bg4: #1a1a28;
+      --bg5: #1f1f30;
+      --border: rgba(255,255,255,0.07);
+      --border2: rgba(255,255,255,0.14);
+      --text: #e8e8f0;
+      --text2: #6b6b88;
+      --text3: #4a4a60;
+      --red: #ff3355;
+      --green: #00e87a;
+      --blue: #3b82f6;
+      --cyan: #00d4ff;
+      --purple: #8b5cf6;
+      --orange: #f97316;
+      --gold: #FFD700;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 20px 16px 60px; }
+
+    /* Header */
+    .header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 20px; margin-bottom: 24px;
+      background: linear-gradient(135deg, rgba(7,7,13,0.99), rgba(11,11,22,0.98));
+      border: 1px solid rgba(255,51,85,0.35);
+      border-radius: 18px;
+      box-shadow: 0 0 30px rgba(255,51,85,0.12);
+    }
+    .header-left { display:flex; align-items:center; gap:12px; }
+    .logo {
+      width:42px; height:42px; border-radius:12px;
+      background: linear-gradient(135deg, var(--red), #ff6b81);
+      display:flex; align-items:center; justify-content:center;
+      font-size:18px; color:#fff; font-weight:900;
+    }
+    .header-title { font-size:18px; font-weight:900; }
+    .header-title span { color: var(--red); }
+    .header-sub { font-size:11px; color: var(--text2); }
+    .status-pill {
+      display:inline-flex; align-items:center; gap:6px;
+      padding:6px 12px; border-radius:20px; font-size:11px; font-weight:700;
+      background: rgba(0,232,122,0.08); border:1px solid rgba(0,232,122,0.25); color:var(--green);
+    }
+    .status-pill.off { background:rgba(255,51,85,0.08); border-color:rgba(255,51,85,0.25); color:var(--red); }
+    .dot { width:7px; height:7px; border-radius:50%; background:currentColor; }
+
+    /* Cards */
+    .card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .card-title {
+      font-size:13px; font-weight:800; margin-bottom:14px;
+      display:flex; align-items:center; gap:8px;
+      text-transform: uppercase; letter-spacing:1px; color: var(--text2);
+    }
+    .card-title i { color: var(--cyan); }
+
+    /* Stats */
+    .stats-row { display:grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap:12px; margin-bottom:18px; }
+    .stat-box {
+      background: var(--bg3); border:1px solid var(--border); border-radius:14px;
+      padding:14px; text-align:center;
+    }
+    .stat-val { font-size:22px; font-weight:900; color: var(--cyan); }
+    .stat-label { font-size:10px; color:var(--text2); text-transform:uppercase; letter-spacing:1px; margin-top:2px; }
+
+    /* Form */
+    .form-grid { display:grid; grid-template-columns: 1fr 1fr; gap:12px; }
+    @media (max-width:640px){ .form-grid { grid-template-columns:1fr; } }
+    .form-group { margin-bottom:12px; }
+    .form-label { font-size:11px; color:var(--text2); margin-bottom:5px; display:block; font-weight:600; }
+    .form-input, .form-select {
+      width:100%; background:var(--bg3); border:1px solid var(--border);
+      border-radius:10px; padding:10px 12px; color:var(--text); font-size:13px;
+      outline:none; transition: border-color .2s;
+    }
+    .form-input:focus, .form-select:focus { border-color: rgba(59,130,246,0.5); }
+    .form-select option { background: var(--bg3); }
+
+    /* Buttons */
+    .btn {
+      display:inline-flex; align-items:center; justify-content:center; gap:7px;
+      padding:10px 16px; border-radius:12px; font-size:12px; font-weight:800;
+      cursor:pointer; border:none; transition: all .2s; color:#fff;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--blue), var(--cyan)); }
+    .btn-primary:hover { transform:translateY(-1px); box-shadow:0 6px 20px rgba(59,130,246,0.4); }
+    .btn-green { background: linear-gradient(135deg, #00c970, var(--green)); color:#07070d; }
+    .btn-red { background: linear-gradient(135deg, #cc2244, var(--red)); }
+    .btn-orange { background: linear-gradient(135deg, #d97706, var(--orange)); }
+    .btn-purple { background: linear-gradient(135deg, #7c3aed, var(--purple)); }
+    .btn-ghost {
+      background: var(--bg3); border:1px solid var(--border2); color:var(--text2);
+    }
+    .btn-ghost:hover { background:var(--bg4); color:var(--text); }
+    .btn-sm { padding:6px 10px; font-size:11px; border-radius:8px; }
+    .btn-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+
+    /* Table */
+    .table-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:12px; }
+    th {
+      text-align:left; padding:10px 12px; color:var(--text2); font-weight:700;
+      font-size:10px; text-transform:uppercase; letter-spacing:1px;
+      border-bottom:1px solid var(--border); background:var(--bg3);
+    }
+    td { padding:10px 12px; border-bottom:1px solid var(--border); vertical-align:middle; }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+    .key-code {
+      font-family: 'Courier New', monospace; font-weight:700; color:var(--cyan);
+      word-break:break-all; max-width:180px;
+    }
+    .badge {
+      display:inline-flex; align-items:center; gap:4px;
+      padding:3px 8px; border-radius:6px; font-size:10px; font-weight:700;
+      text-transform:uppercase;
+    }
+    .badge-active { background:rgba(0,232,122,0.1); color:var(--green); border:1px solid rgba(0,232,122,0.2); }
+    .badge-locked { background:rgba(255,51,85,0.1); color:var(--red); border:1px solid rgba(255,51,85,0.2); }
+    .badge-banned { background:rgba(255,51,85,0.15); color:var(--red); border:1px solid rgba(255,51,85,0.3); }
+    .badge-expired { background:rgba(249,115,22,0.1); color:var(--orange); border:1px solid rgba(249,115,22,0.25); }
+    .badge-free { background:rgba(139,92,246,0.12); color:var(--purple); }
+    .badge-vip { background:rgba(249,115,22,0.12); color:var(--orange); }
+    .badge-premium { background:rgba(255,215,0,0.12); color:var(--gold); }
+    .badge-standard { background:rgba(255,51,85,0.1); color:var(--red); }
+    .badge-demo { background:rgba(59,130,246,0.12); color:var(--blue); }
+
+    .actions { display:flex; gap:5px; flex-wrap:wrap; }
+    .search-row { display:flex; gap:10px; margin-bottom:14px; flex-wrap:wrap; }
+    .search-row .form-input { flex:1; min-width:180px; }
+
+    /* Toast */
+    .toast {
+      position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(80px);
+      background:var(--bg3); border:1px solid var(--border2); border-radius:14px;
+      padding:12px 20px; font-size:13px; font-weight:600; z-index:9999;
+      box-shadow:0 10px 40px rgba(0,0,0,0.6); opacity:0; transition: all .35s;
+      display:flex; align-items:center; gap:10px; max-width:90%;
+    }
+    .toast.show { transform:translateX(-50%) translateY(0); opacity:1; }
+    .toast.ok { border-color:rgba(0,232,122,0.3); }
+    .toast.err { border-color:rgba(255,51,85,0.3); }
+
+    /* Modal */
+    .modal-overlay {
+      position:fixed; inset:0; background:rgba(0,0,0,0.75); z-index:1000;
+      display:none; align-items:center; justify-content:center; padding:20px;
+      backdrop-filter:blur(6px);
+    }
+    .modal-overlay.show { display:flex; }
+    .modal {
+      background:var(--bg2); border:1px solid var(--border2); border-radius:20px;
+      padding:24px; width:100%; max-width:420px; max-height:90vh; overflow-y:auto;
+    }
+    .modal-title { font-size:16px; font-weight:900; margin-bottom:16px; display:flex; align-items:center; gap:8px; }
+    .modal-title i { color:var(--cyan); }
+
+    .empty { text-align:center; padding:40px 20px; color:var(--text3); font-size:13px; }
+    .empty i { font-size:32px; display:block; margin-bottom:10px; opacity:0.5; }
+
+    .device-list { font-size:11px; color:var(--text2); max-width:140px; }
+    .device-list span { display:block; word-break:break-all; }
+
+    .tabs { display:flex; gap:6px; margin-bottom:18px; flex-wrap:wrap; }
+    .tab-btn {
+      padding:8px 16px; border-radius:10px; font-size:12px; font-weight:700;
+      background:var(--bg3); border:1px solid var(--border); color:var(--text2);
+      cursor:pointer; transition:all .2s;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background:rgba(59,130,246,0.12); border-color:rgba(59,130,246,0.35); color:var(--cyan);
+    }
+    .tab-panel { display:none; }
+    .tab-panel.active { display:block; }
+
+    .gen-preview {
+      background:var(--bg3); border:1px dashed var(--border2); border-radius:10px;
+      padding:12px; font-family:monospace; font-size:14px; color:var(--cyan);
+      text-align:center; margin:10px 0; word-break:break-all; min-height:44px;
+      display:flex; align-items:center; justify-content:center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="header-left">
+        <div class="logo">TN</div>
+        <div>
+          <div class="header-title">Tweak<span>Nova</span>Tech</div>
+          <div class="header-sub">Key Server Admin Panel</div>
+        </div>
+      </div>
+      <div id="fbStatus" class="status-pill off">
+        <span class="dot"></span> <span id="fbStatusText">Connecting...</span>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-val" id="statTotal">0</div><div class="stat-label">Tổng key</div></div>
+      <div class="stat-box"><div class="stat-val" id="statActive" style="color:var(--green)">0</div><div class="stat-label">Đang active</div></div>
+      <div class="stat-box"><div class="stat-val" id="statLocked" style="color:var(--red)">0</div><div class="stat-label">Đã khóa</div></div>
+      <div class="stat-box"><div class="stat-val" id="statExpired" style="color:var(--orange)">0</div><div class="stat-label">Hết hạn</div></div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('list',this)"><i class="fa-solid fa-list"></i> Danh sách Key</button>
+      <button class="tab-btn" onclick="switchTab('create',this)"><i class="fa-solid fa-plus"></i> Tạo Key</button>
+      <button class="tab-btn" onclick="switchTab('free',this)"><i class="fa-solid fa-gift"></i> Free Key</button>
+      <button class="tab-btn" onclick="switchTab('bulk',this)"><i class="fa-solid fa-layer-group"></i> Tạo hàng loạt</button>
+    </div>
+
+    <!-- TAB: List -->
+    <div id="tab-list" class="tab-panel active">
+      <div class="card">
+        <div class="card-title"><i class="fa-solid fa-key"></i> Quản lý Key</div>
+        <div class="search-row">
+          <input class="form-input" id="searchInput" placeholder="Tìm key..." oninput="renderKeys()">
+          <select class="form-select" id="filterType" onchange="renderKeys()" style="width:140px">
+            <option value="">Tất cả loại</option>
+            <option value="free">Free</option>
+            <option value="demo">Demo</option>
+            <option value="standard">Standard</option>
+            <option value="vip">VIP</option>
+            <option value="premium">Premium</option>
+          </select>
+          <select class="form-select" id="filterStatus" onchange="renderKeys()" style="width:140px">
+            <option value="">Tất cả status</option>
+            <option value="active">Active</option>
+            <option value="locked">Locked</option>
+            <option value="banned">Banned</option>
+            <option value="expired">Expired</option>
+          </select>
+          <button class="btn btn-ghost btn-sm" onclick="loadKeys()"><i class="fa-solid fa-rotate"></i> Refresh</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Key</th>
+                <th>Loại</th>
+                <th>Status</th>
+                <th>Hết hạn</th>
+                <th>Thiết bị</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="keysBody">
+              <tr><td colspan="6" class="empty"><i class="fa-solid fa-spinner fa-spin"></i> Đang tải...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: Create -->
+    <div id="tab-create" class="tab-panel">
+      <div class="card">
+        <div class="card-title"><i class="fa-solid fa-plus-circle"></i> Tạo Key mới</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Key (để trống = tự generate)</label>
+            <input class="form-input" id="newKey" placeholder="VD: TN-VIP-XXXX">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Loại key</label>
+            <select class="form-select" id="newType">
+              <option value="free">Free</option>
+              <option value="demo">Demo</option>
+              <option value="standard">Standard</option>
+              <option value="vip" selected>VIP</option>
+              <option value="premium">Premium</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Thời hạn (ngày) — 0 = vĩnh viễn</label>
+            <input class="form-input" id="newDays" type="number" value="30" min="0">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Giới hạn thiết bị — 0 = không giới hạn</label>
+            <input class="form-input" id="newMaxDevices" type="number" value="1" min="0">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Ghi chú (tuỳ chọn)</label>
+            <input class="form-input" id="newNote" placeholder="VD: Key bán cho khách A">
+          </div>
+        </div>
+        <div class="gen-preview" id="genPreview">Nhấn Generate để xem key mẫu</div>
+        <div class="btn-row">
+          <button class="btn btn-ghost" onclick="previewKey()"><i class="fa-solid fa-wand-magic-sparkles"></i> Generate</button>
+          <button class="btn btn-primary" onclick="createKey()"><i class="fa-solid fa-check"></i> Tạo Key</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: Free Key -->
+    <div id="tab-free" class="tab-panel">
+      <div class="card">
+        <div class="card-title"><i class="fa-solid fa-gift"></i> Cấu hình Free Key (hiển thị trên app)</div>
+        <div class="form-group">
+          <label class="form-label">Free Key hiện tại</label>
+          <input class="form-input" id="freeKeyInput" placeholder="TN-DEMO-FREE-2026">
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-purple" onclick="saveFreeKey()"><i class="fa-solid fa-save"></i> Lưu Free Key</button>
+        </div>
+        <p style="font-size:11px;color:var(--text2);margin-top:12px;">
+          Free key này sẽ được hiển thị ở tab Home của app (config/freeKey). Người dùng có thể copy và kích hoạt.
+        </p>
+      </div>
+    </div>
+
+    <!-- TAB: Bulk -->
+    <div id="tab-bulk" class="tab-panel">
+      <div class="card">
+        <div class="card-title"><i class="fa-solid fa-layer-group"></i> Tạo Key hàng loạt</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Số lượng</label>
+            <input class="form-input" id="bulkCount" type="number" value="5" min="1" max="50">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Loại key</label>
+            <select class="form-select" id="bulkType">
+              <option value="free">Free</option>
+              <option value="demo">Demo</option>
+              <option value="standard">Standard</option>
+              <option value="vip" selected>VIP</option>
+              <option value="premium">Premium</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Thời hạn (ngày) — 0 = vĩnh viễn</label>
+            <input class="form-input" id="bulkDays" type="number" value="7" min="0">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Giới hạn thiết bị</label>
+            <input class="form-input" id="bulkMaxDevices" type="number" value="1" min="0">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Prefix</label>
+            <input class="form-input" id="bulkPrefix" value="TN-">
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="createBulkKeys()"><i class="fa-solid fa-bolt"></i> Tạo hàng loạt</button>
+        </div>
+        <div id="bulkResult" style="margin-top:14px;font-size:12px;font-family:monospace;color:var(--cyan);white-space:pre-wrap;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Devices -->
+  <div class="modal-overlay" id="deviceModal">
+    <div class="modal">
+      <div class="modal-title"><i class="fa-solid fa-desktop"></i> Thiết bị đã dùng</div>
+      <div id="deviceModalBody"></div>
+      <div class="btn-row" style="margin-top:16px;">
+        <button class="btn btn-ghost" onclick="closeDeviceModal()">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+  <script>
+    /* ===== SAME FIREBASE CONFIG AS APP ===== */
+    const firebaseConfig = {
+      apiKey: "AIzaSyAMI2lpIbfAIP-WZWboSPTmDHK086Rozh4",
+      authDomain: "api-key-app-3afab.firebaseapp.com",
+      databaseURL: "https://api-key-app-3afab-default-rtdb.firebaseio.com",
+      projectId: "api-key-app-3afab",
+      storageBucket: "api-key-app-3afab.firebasestorage.app",
+      messagingSenderId: "171570451598",
+      appId: "1:171570451598:web:ee7a13a13298c3d783e5df",
+      measurementId: "G-4DY3C6FTF2"
+    };
+
+    let db = null;
+    let allKeys = {};
+
+    try {
+      firebase.initializeApp(firebaseConfig);
+      db = firebase.database();
+      document.getElementById('fbStatus').className = 'status-pill';
+      document.getElementById('fbStatusText').textContent = 'Firebase Online';
+      loadKeys();
+      loadFreeKey();
+    } catch (e) {
+      document.getElementById('fbStatusText').textContent = 'Firebase Error';
+      console.error(e);
+      toast('Không kết nối được Firebase!', 'err');
+    }
+
+    /* ===== TABS ===== */
+    function switchTab(id, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+
+    /* ===== LOAD KEYS ===== */
+    function loadKeys() {
+      if (!db) return;
+      db.ref('keys').once('value').then(snap => {
+        allKeys = snap.val() || {};
+        renderKeys();
+        updateStats();
+      }).catch(err => {
+        toast('Lỗi tải keys: ' + err.message, 'err');
+        document.getElementById('keysBody').innerHTML = '<tr><td colspan="6" class="empty"><i class="fa-solid fa-triangle-exclamation"></i> Lỗi tải dữ liệu</td></tr>';
+      });
+    }
+
+    function updateStats() {
+      let total = 0, active = 0, locked = 0, expired = 0;
+      const now = Date.now();
+      Object.values(allKeys).forEach(k => {
+        total++;
+        if (k.status === 'locked' || k.status === 'banned') locked++;
+        else if (k.expire && k.expire < now) expired++;
+        else active++;
+      });
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statActive').textContent = active;
+      document.getElementById('statLocked').textContent = locked;
+      document.getElementById('statExpired').textContent = expired;
+    }
+
+    function getStatus(k) {
+      if (k.status === 'banned') return 'banned';
+      if (k.status === 'locked') return 'locked';
+      if (k.expire && k.expire < Date.now()) return 'expired';
+      return 'active';
+    }
+
+    function renderKeys() {
+      const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+      const ft = document.getElementById('filterType').value;
+      const fs = document.getElementById('filterStatus').value;
+      const tbody = document.getElementById('keysBody');
+      const entries = Object.entries(allKeys);
+
+      const filtered = entries.filter(([key, d]) => {
+        if (q && !key.toLowerCase().includes(q) && !(d.note || '').toLowerCase().includes(q)) return false;
+        if (ft && (d.type || '').toLowerCase() !== ft) return false;
+        if (fs && getStatus(d) !== fs) return false;
+        return true;
+      });
+
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="empty"><i class="fa-solid fa-inbox"></i> Không có key nào</td></tr>';
+        return;
+      }
+
+      /* Sort: newest first (by createdAt if available) */
+      filtered.sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0));
+
+      tbody.innerHTML = filtered.map(([key, d]) => {
+        const st = getStatus(d);
+        const type = (d.type || 'free').toLowerCase();
+        const devices = d.usedDevices ? Object.keys(d.usedDevices).length : 0;
+        const maxD = d.maxDevices || 0;
+        const expireStr = d.expire
+          ? new Date(d.expire).toLocaleDateString('vi-VN') + (st === 'expired' ? ' ⏰' : '')
+          : 'Vĩnh viễn';
+        const badgeClass = {
+          active: 'badge-active', locked: 'badge-locked',
+          banned: 'badge-banned', expired: 'badge-expired'
+        }[st] || 'badge-active';
+        const typeClass = {
+          free: 'badge-free', vip: 'badge-vip', premium: 'badge-premium',
+          standard: 'badge-standard', demo: 'badge-demo'
+        }[type] || 'badge-free';
+
+        return `<tr>
+          <td>
+            <div class="key-code" title="${esc(key)}">${esc(key)}</div>
+            ${d.note ? `<div style="font-size:10px;color:var(--text3);margin-top:2px;">${esc(d.note)}</div>` : ''}
+          </td>
+          <td><span class="badge ${typeClass}">${type}</span></td>
+          <td><span class="badge ${badgeClass}">${st}</span></td>
+          <td style="font-size:11px;color:var(--text2);">${expireStr}</td>
+          <td>
+            <span style="font-weight:700;">${devices}${maxD ? '/' + maxD : ''}</span>
+            ${devices > 0 ? `<button class="btn btn-ghost btn-sm" style="margin-left:4px;" onclick="showDevices('${esc(key)}')"><i class="fa-solid fa-eye"></i></button>` : ''}
+          </td>
+          <td>
+            <div class="actions">
+              ${st === 'locked' || st === 'banned'
+                ? `<button class="btn btn-green btn-sm" onclick="setStatus('${esc(key)}','active')" title="Mở khóa"><i class="fa-solid fa-unlock"></i></button>`
+                : `<button class="btn btn-orange btn-sm" onclick="setStatus('${esc(key)}','locked')" title="Khoá"><i class="fa-solid fa-lock"></i></button>`
+              }
+              <button class="btn btn-red btn-sm" onclick="setStatus('${esc(key)}','banned')" title="Ban"><i class="fa-solid fa-ban"></i></button>
+              <button class="btn btn-ghost btn-sm" onclick="copyKey('${esc(key)}')" title="Copy"><i class="fa-solid fa-copy"></i></button>
+              <button class="btn btn-red btn-sm" onclick="deleteKey('${esc(key)}')" title="Xoá"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          </td>
+        </tr>`;
+      }).join('');
+    }
+
+    /* ===== CREATE KEY ===== */
+    function genKeyCode(prefix, type) {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let code = '';
+      for (let i = 0; i < 8; i++) code += chars[Math.floor(Math.random() * chars.length)];
+      const t = (type || 'VIP').toUpperCase().slice(0, 4);
+      return (prefix || 'TN-') + t + '-' + code;
+    }
+
+    function previewKey() {
+      const type = document.getElementById('newType').value;
+      const key = document.getElementById('newKey').value.trim() || genKeyCode('TN-', type);
+      document.getElementById('genPreview').textContent = key;
+      if (!document.getElementById('newKey').value.trim()) {
+        document.getElementById('newKey').value = key;
+      }
+    }
+
+    function createKey() {
+      if (!db) return toast('Firebase chưa sẵn sàng', 'err');
+      let key = document.getElementById('newKey').value.trim();
+      const type = document.getElementById('newType').value;
+      const days = parseInt(document.getElementById('newDays').value) || 0;
+      const maxDevices = parseInt(document.getElementById('newMaxDevices').value) || 0;
+      const note = document.getElementById('newNote').value.trim();
+
+      if (!key) {
+        key = genKeyCode('TN-', type);
+        document.getElementById('newKey').value = key;
+      }
+
+      if (allKeys[key]) {
+        return toast('Key đã tồn tại!', 'err');
+      }
+
+      const data = {
+        type: type,
+        status: 'active',
+        createdAt: Date.now(),
+        usedDevices: {}
+      };
+      if (days > 0) data.expire = Date.now() + days * 24 * 60 * 60 * 1000;
+      if (maxDevices > 0) data.maxDevices = maxDevices;
+      if (note) data.note = note;
+
+      db.ref('keys/' + key).set(data).then(() => {
+        toast('Tạo key thành công: ' + key, 'ok');
+        document.getElementById('newKey').value = '';
+        document.getElementById('newNote').value = '';
+        document.getElementById('genPreview').textContent = key;
+        loadKeys();
+        switchTab('list', document.querySelectorAll('.tab-btn')[0]);
+      }).catch(e => toast('Lỗi: ' + e.message, 'err'));
+    }
+
+    /* ===== BULK ===== */
+    function createBulkKeys() {
+      if (!db) return toast('Firebase chưa sẵn sàng', 'err');
+      const count = Math.min(50, Math.max(1, parseInt(document.getElementById('bulkCount').value) || 1));
+      const type = document.getElementById('bulkType').value;
+      const days = parseInt(document.getElementById('bulkDays').value) || 0;
+      const maxDevices = parseInt(document.getElementById('bulkMaxDevices').value) || 0;
+      const prefix = document.getElementById('bulkPrefix').value || 'TN-';
+
+      const created = [];
+      const updates = {};
+
+      for (let i = 0; i < count; i++) {
+        let key;
+        do { key = genKeyCode(prefix, type); } while (allKeys[key] || updates['keys/' + key]);
+        const data = {
+          type, status: 'active', createdAt: Date.now(), usedDevices: {}
+        };
+        if (days > 0) data.expire = Date.now() + days * 24 * 60 * 60 * 1000;
+        if (maxDevices > 0) data.maxDevices = maxDevices;
+        updates['keys/' + key] = data;
+        created.push(key);
+      }
+
+      db.ref().update(updates).then(() => {
+        document.getElementById('bulkResult').textContent = created.join('\n');
+        toast('Đã tạo ' + created.length + ' key!', 'ok');
+        loadKeys();
+      }).catch(e => toast('Lỗi: ' + e.message, 'err'));
+    }
+
+    /* ===== STATUS / DELETE ===== */
+    function setStatus(key, status) {
+      if (!db) return;
+      if (!confirm(`Đặt status "${status}" cho key:\n${key}?`)) return;
+      db.ref('keys/' + key + '/status').set(status).then(() => {
+        toast('Đã cập nhật status → ' + status, 'ok');
+        loadKeys();
+      }).catch(e => toast('Lỗi: ' + e.message, 'err'));
+    }
+
+    function deleteKey(key) {
+      if (!db) return;
+      if (!confirm('Xoá vĩnh viễn key:\n' + key + '\n\nKhông thể hoàn tác!')) return;
+      db.ref('keys/' + key).remove().then(() => {
+        toast('Đã xoá key', 'ok');
+        loadKeys();
+      }).catch(e => toast('Lỗi: ' + e.message, 'err'));
+    }
+
+    function copyKey(key) {
+      navigator.clipboard.writeText(key).then(() => toast('Đã copy: ' + key, 'ok'))
+        .catch(() => toast(key, 'ok'));
+    }
+
+    /* ===== DEVICES ===== */
+    function showDevices(key) {
+      const d = allKeys[key];
+      if (!d || !d.usedDevices) return;
+      const list = Object.entries(d.usedDevices);
+      let html = `<div style="font-size:12px;color:var(--text2);margin-bottom:10px;">Key: <strong style="color:var(--cyan);">${esc(key)}</strong></div>`;
+      if (!list.length) {
+        html += '<div class="empty">Chưa có thiết bị nào</div>';
+      } else {
+        html += list.map(([dev, ts]) => `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);">
+            <div>
+              <div style="font-family:monospace;font-size:11px;color:var(--text);">${esc(dev)}</div>
+              <div style="font-size:10px;color:var(--text3);">${new Date(ts).toLocaleString('vi-VN')}</div>
+            </div>
+            <button class="btn btn-red btn-sm" onclick="removeDevice('${esc(key)}','${esc(dev)}')"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+        `).join('');
+      }
+      document.getElementById('deviceModalBody').innerHTML = html;
+      document.getElementById('deviceModal').classList.add('show');
+    }
+
+    function closeDeviceModal() {
+      document.getElementById('deviceModal').classList.remove('show');
+    }
+
+    function removeDevice(key, deviceId) {
+      if (!confirm('Gỡ thiết bị này khỏi key?')) return;
+      db.ref('keys/' + key + '/usedDevices/' + deviceId).remove().then(() => {
+        toast('Đã gỡ thiết bị', 'ok');
+        loadKeys();
+        closeDeviceModal();
+      });
+    }
+
+    /* ===== FREE KEY ===== */
+    function loadFreeKey() {
+      if (!db) return;
+      db.ref('config/freeKey').once('value').then(snap => {
+        const d = snap.val();
+        if (d && d.key) document.getElementById('freeKeyInput').value = d.key;
+      });
+    }
+
+    function saveFreeKey() {
+      if (!db) return;
+      const key = document.getElementById('freeKeyInput').value.trim();
+      if (!key) return toast('Nhập free key!', 'err');
+      db.ref('config/freeKey').set({ key: key, updatedAt: Date.now() }).then(() => {
+        toast('Đã lưu free key!', 'ok');
+        /* Also ensure the key exists in keys/ */
+        if (!allKeys[key]) {
+          db.ref('keys/' + key).set({
+            type: 'free', status: 'active', createdAt: Date.now(),
+            maxDevices: 0, usedDevices: {}, note: 'Free key public'
+          }).then(() => loadKeys());
+        }
+      }).catch(e => toast('Lỗi: ' + e.message, 'err'));
+    }
+
+    /* ===== UTILS ===== */
+    function esc(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    }
+
+    function toast(msg, type) {
+      const el = document.getElementById('toast');
+      el.innerHTML = (type === 'ok' ? '<i class="fa-solid fa-circle-check" style="color:var(--green)"></i> ' :
+                      type === 'err' ? '<i class="fa-solid fa-circle-xmark" style="color:var(--red)"></i> ' : '') + msg;
+      el.className = 'toast show ' + (type || '');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    /* Close modal on overlay click */
+    document.getElementById('deviceModal').addEventListener('click', e => {
+      if (e.target.id === 'deviceModal') closeDeviceModal();
+    });
+  </script>
+</body>
+</html>
